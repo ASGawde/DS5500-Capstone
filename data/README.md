@@ -36,7 +36,7 @@
 |---|---|
 | `description_source` | `venue_archive` (248), `vanyaland` (73) or `template` (268). **Use as a feature in every model configuration.** |
 | `has_real_text` | True for the 321 events with real text (all 34 Fenway Park concerts) |
-| `description_timestamp` | When the text was archived or published. Always before `date_start`. |
+| `description_timestamp` | When the text was archived or published, in UTC (`YYYY-MM-DDTHH:MM:SSZ`). Always before midnight (Boston time) of the event day; `build_events.py` checks this. |
 | `description_url` | The exact archived page or article |
 | `description_raw` | Venue-page text before ticketing sentences were removed |
 | `description_length` | Characters in `description` |
