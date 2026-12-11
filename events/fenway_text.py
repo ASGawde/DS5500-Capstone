@@ -46,7 +46,7 @@ from wayback_text import LOGISTICS, alnum, candidate_slugs, date_matches, waybac
 ROOT = Path(__file__).resolve().parent.parent
 EVENTS = ROOT / "data" / "interim" / "events_setlistfm.csv"
 CACHE = ROOT / "data" / "raw" / "wayback" / "fenway_park"
-PRESS_CACHE = ROOT / "data" / "raw" / "vanyaland" / "posts_fenway_park.json"
+PRESS_DIR = ROOT / "data" / "raw" / "vanyaland"
 OUT = ROOT / "data" / "interim" / "text_fenway_park.csv"
 SITE = "www.mlb.com/redsox/tickets/concerts/"
 VENUE_KEY = "fenway_park"
@@ -58,10 +58,12 @@ FILLER = re.compile(r"^note:|non-?transferr?able|platinum seating|private suites
 
 def load_index():
     """slug -> sorted list of (timestamp, original_url), from a cached CDX query."""
-    cache_file = CACHE / "cdx_index.txt"
+    # Start a year early: pages are archived up to months before the show.
+    years = f"{int(WINDOW_START[:4]) - 1}-{WINDOW_END[:4]}"
+    cache_file = CACHE / f"cdx_index_{years}.txt"
     if not cache_file.exists():
         url = ("http://web.archive.org/cdx/search/cdx?url=" + SITE +
-               "&matchType=prefix&from=2023&to=2026&fl=timestamp,original"
+               f"&matchType=prefix&from={years[:4]}&to={years[5:]}&fl=timestamp,original"
                "&filter=statuscode:200&filter=mimetype:text/html")
         cache_file.parent.mkdir(parents=True, exist_ok=True)
         cache_file.write_text(wayback_get(url))
@@ -117,8 +119,9 @@ def parse_page(page):
 
 def fetch_press():
     """Vanyaland posts titled with "Fenway Park" (not MGM roundups) in the window (cached)."""
-    if not PRESS_CACHE.exists():
-        after = (date.fromisoformat(WINDOW_START) - timedelta(days=270)).isoformat()
+    after = (date.fromisoformat(WINDOW_START) - timedelta(days=270)).isoformat()
+    press_cache = PRESS_DIR / f"posts_fenway_park_{after}_{WINDOW_END}.json"
+    if not press_cache.exists():
         posts, page = [], 1
         while True:
             time.sleep(1.0)
@@ -133,9 +136,9 @@ def fetch_press():
             if page >= int(resp.headers.get("X-WP-TotalPages", 1)):
                 break
             page += 1
-        PRESS_CACHE.parent.mkdir(parents=True, exist_ok=True)
-        PRESS_CACHE.write_text(json.dumps(posts))
-    posts = json.loads(PRESS_CACHE.read_text())
+        press_cache.parent.mkdir(parents=True, exist_ok=True)
+        press_cache.write_text(json.dumps(posts))
+    posts = json.loads(press_cache.read_text())
     return [p for p in posts if "fenway park" in p["title"]["rendered"].lower()
             and "mgm" not in p["title"]["rendered"].lower()]
 

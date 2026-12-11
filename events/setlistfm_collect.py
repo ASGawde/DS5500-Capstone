@@ -29,7 +29,8 @@ CACHE = ROOT / "data" / "raw" / "setlistfm"
 OUT = ROOT / "data" / "interim" / "events_setlistfm.csv"
 
 # Checked by hand against venue pages (2026-11-16).
-NOT_CONCERTS = {"fenway_park_2025-12-27"}  # Riley Green at the Fenway Bowl (college football)
+NOT_CONCERTS = {"fenway_park_2025-12-27",  # Riley Green at the Fenway Bowl (college football)
+                "fenway_park_2023-09-09"}  # Will Dailey on a Red Sox home game day (vs BAL, 4:10 PM)
 HEADLINER_FIXES = {"fenway_park_2025-07-19": "Thomas Rhett"}  # Better in Boots Tour, Teddy Swims a guest
 
 

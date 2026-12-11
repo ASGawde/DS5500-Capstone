@@ -1,6 +1,6 @@
 # events/: non-sports event pipeline
 
-Builds the table of concerts and shows at **TD Garden, Wang Theatre, MGM Music Hall at Fenway and Fenway Park** (stadium concerts) (Jan 2024 – Sep 2026). Each event gets a **description that was public before the show**, where one exists.
+Builds the table of concerts and shows at **TD Garden, Wang Theatre, MGM Music Hall at Fenway and Fenway Park** (stadium concerts) (Apr 2023 – Sep 2026). Each event gets a **description that was public before the show**, where one exists.
 
 ## Run it
 

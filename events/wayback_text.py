@@ -25,6 +25,9 @@ from pathlib import Path
 
 import pandas as pd
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from venues import WINDOW_END, WINDOW_START  # noqa: E402
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -49,6 +52,7 @@ ARTIST_ALIASES = {
     "Kurtis Connor": "Kurtis Conner",  # setlist.fm typo
     "Queens of the Stone Age": "QOTSA",
     "Gillian Welch & David Rawlings": "Welch and Rawlings",
+    "P!nk": "Pink",
 }
 # Multi-artist radio shows: setlist.fm has no tour name, the venue page is named after the event.
 EVENT_ALIASES = {
@@ -85,10 +89,12 @@ def wayback_get(url, tries=5):
 
 def load_index(venue_key):
     """slug -> sorted list of (timestamp, original_url), from a cached CDX query."""
-    cache_file = CACHE / venue_key / "cdx_index.txt"
+    # Start a year early: pages are archived up to months before the show.
+    years = f"{int(WINDOW_START[:4]) - 1}-{WINDOW_END[:4]}"
+    cache_file = CACHE / venue_key / f"cdx_index_{years}.txt"
     if not cache_file.exists():
         url = ("http://web.archive.org/cdx/search/cdx?url=" + SITES[venue_key] +
-               "&matchType=prefix&from=2023&to=2026&fl=timestamp,original"
+               f"&matchType=prefix&from={years[:4]}&to={years[5:]}&fl=timestamp,original"
                "&filter=statuscode:200&filter=mimetype:text/html")
         cache_file.parent.mkdir(parents=True, exist_ok=True)
         cache_file.write_text(wayback_get(url))
