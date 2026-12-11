@@ -158,6 +158,12 @@ def main():
     df.loc[~real, "description"] = df[~real].apply(template_description, axis=1)
     for col in ("description_timestamp", "description_url", "description_raw"):
         df.loc[~real, col] = None
+    # Vanyaland dates are WordPress site time (Boston, checked against date_gmt); store every
+    # timestamp as UTC with a Z so all text sources parse the same way.
+    local = real & ~df.description_timestamp.str.endswith("Z", na=False)
+    df.loc[local, "description_timestamp"] = (pd.to_datetime(df.loc[local, "description_timestamp"])
+                                              .dt.tz_localize("America/New_York").dt.tz_convert("UTC")
+                                              .dt.strftime("%Y-%m-%dT%H:%M:%SZ"))
     df["description_length"] = df.description.str.len()
     df["has_real_text"] = real
 
@@ -185,7 +191,9 @@ def main():
 
     # ---- checks ----
     assert df.event_id.is_unique, "duplicate event_id"
-    leak = df[real & (df.description_timestamp.str[:10] >= df.date_start)]
+    assert df.loc[real, "description_timestamp"].notna().all(), "real text without a timestamp"
+    event_midnight = pd.to_datetime(df.date_start).dt.tz_localize("America/New_York").dt.tz_convert("UTC")
+    leak = df[real & (pd.to_datetime(df.description_timestamp, utc=True) >= event_midnight)]
     assert leak.empty, f"text dated on/after the event: {leak.event_id.tolist()}"
     for col in ["time_start", "venue_lat", "venue_lon", "description", "date_start"]:
         assert df[col].notna().all(), f"missing {col}"
