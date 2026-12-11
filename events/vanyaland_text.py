@@ -49,10 +49,10 @@ TIME_RE = re.compile(r"(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?", re.I)
 
 def fetch_posts():
     """All Vanyaland posts mentioning MGM Music Hall in the window (cached)."""
-    cache_file = CACHE / "posts_mgm_music_hall.json"
+    after = (date.fromisoformat(WINDOW_START) - timedelta(days=270)).isoformat()  # on-sale runs months ahead
+    cache_file = CACHE / f"posts_mgm_music_hall_{after}_{WINDOW_END}.json"
     if cache_file.exists():
         return json.loads(cache_file.read_text())
-    after = (date.fromisoformat(WINDOW_START) - timedelta(days=270)).isoformat()  # on-sale runs months ahead
     posts, page = [], 1
     while True:
         time.sleep(1.0)
