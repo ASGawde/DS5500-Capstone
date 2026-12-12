@@ -36,7 +36,7 @@ Output: `data/processed/nonsports_events.csv` and `coverage_report.csv`. Every A
 - **No leakage:** text must be dated strictly before the event day. `build_events.py` fails if any is not.
 - **Provenance:** every row records `description_source` (`venue_archive`, `vanyaland` or `template`) and `time_start_source`.
 - **Reddit text:** for non-commercial research only. No usernames are stored, and `social_reddit_ids` lets anyone rebuild the text (minus deleted posts) from the archive.
-- **Assumptions are flagged:** `time_assumed` (2% of events) and `duration_assumed` (always; no source publishes end times).
+- **Assumptions are flagged:** `time_assumed` (22% of events: every Fenway concert and most 2023 MGM shows) and `duration_assumed` (always; no source publishes end times).
 
 ## Why these sources
 
