@@ -1,0 +1,8 @@
+venue_id,category,n_events,pre_arrival_lift,post_departure_lift,share_pre_gt_1,share_post_gt_1,control_pre_lift,control_post_lift
+fenway_park,baseball,216,1.91,2.62,0.93,0.91,1.05,1.03
+fenway_park,concert,27,1.42,2.78,0.89,1.0,1.07,1.02
+mgm_music_hall,concert,281,1.1,1.2,0.61,0.63,1.08,1.03
+td_garden,basketball,161,1.26,2.93,0.73,0.94,1.05,1.02
+td_garden,concert,203,1.08,1.52,0.61,0.75,1.05,0.99
+td_garden,hockey,149,1.33,2.05,0.79,0.85,1.05,1.02
+wang_theatre,concert,96,1.04,1.11,0.56,0.6,1.05,1.06

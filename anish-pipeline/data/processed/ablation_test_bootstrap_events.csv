@@ -1,0 +1,21 @@
+comparison,group,events,miss diff,change %,CI 2.5%,CI 97.5%,share b better,verdict
+2 + Event facts vs 1 Baseline,real-text concerts/shows,71,-8.820782,-29.971587657928467,-13.997629070281983,-4.224388980865479,1.0,b better
+2 + Event facts vs 1 Baseline,all concerts/shows,130,-9.8696575,-36.590105295181274,-13.83074073791504,-6.709398937225342,1.0,b better
+2 + Event facts vs 1 Baseline,sports,120,-32.97152,-48.38845729827881,-39.76344223022461,-25.84147038459778,1.0,b better
+2 + Event facts vs 1 Baseline,all events,250,-20.958548,-44.84734535217285,-25.0045955657959,-16.913950061798097,1.0,b better
+3 + TF-IDF vs 2 + Event facts,real-text concerts/shows,71,0.186409,0.9044766426086426,-0.857257604598999,1.176115465164184,0.343,no clear difference
+3 + TF-IDF vs 2 + Event facts,all concerts/shows,130,0.17071915,0.9981274604797363,-0.5565893650054932,0.9568490028381346,0.34,no clear difference
+3 + TF-IDF vs 2 + Event facts,sports,120,-0.58821106,-1.6725897789001465,-2.0530506134033204,0.9916625976562496,0.81,no clear difference
+3 + TF-IDF vs 2 + Event facts,all events,250,-0.19356918,-0.7510066032409668,-0.9285894393920898,0.6023369789123532,0.692,no clear difference
+4 + Embeddings vs 2 + Event facts,real-text concerts/shows,71,0.67358017,3.268265724182129,-0.8586237907409667,2.308548593521118,0.225,no clear difference
+4 + Embeddings vs 2 + Event facts,all concerts/shows,130,0.13406372,0.7838249206542969,-0.8620172262191772,1.1822704792022705,0.386,no clear difference
+4 + Embeddings vs 2 + Event facts,sports,120,-0.9694176,-2.756553888320923,-2.379567098617554,0.2875256538391106,0.941,no clear difference
+4 + Embeddings vs 2 + Event facts,all events,250,-0.3956089,-1.5348851680755615,-1.2117173194885253,0.44092178344726546,0.82,no clear difference
+4 + Embeddings vs 3 + TF-IDF,real-text concerts/shows,71,0.48717117,2.3426055908203125,-1.163902711868286,2.0684596061706544,0.291,no clear difference
+4 + Embeddings vs 3 + TF-IDF,all concerts/shows,130,-0.036655426,-0.21219253540039062,-1.0833653688430787,1.0478205680847168,0.5,no clear difference
+4 + Embeddings vs 3 + TF-IDF,sports,120,-0.3812065,-1.1024057865142822,-1.9970035076141357,1.1013853549957273,0.678,no clear difference
+4 + Embeddings vs 3 + TF-IDF,all events,250,-0.20203972,-0.7898032665252686,-1.1003005504608154,0.7677756786346434,0.648,no clear difference
+5 + Embeddings + Reddit vs 4 + Embeddings,real-text concerts/shows,71,-0.5977497,-2.8085410594940186,-1.8416372776031493,0.6472186088562012,0.812,no clear difference
+5 + Embeddings + Reddit vs 4 + Embeddings,all concerts/shows,130,0.16343117,0.9480834007263184,-0.7524075508117676,0.9455843448638915,0.361,no clear difference
+5 + Embeddings + Reddit vs 4 + Embeddings,sports,120,-0.04685211,-0.13700127601623535,-1.3956675052642822,1.3545411109924315,0.548,no clear difference
+5 + Embeddings + Reddit vs 4 + Embeddings,all events,250,0.062494278,0.24625062942504883,-0.7040777683258057,0.9264569282531738,0.448,no clear difference

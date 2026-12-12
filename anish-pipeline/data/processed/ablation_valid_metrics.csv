@@ -1,0 +1,31 @@
+subset,model,rows,MAE,RMSE,bias
+all,config1_baseline,2562744,0.67451906,1.2784212,0.009970339
+all,config2_events,2562744,0.6744966,1.2778773,0.0040176692
+all,config3_tfidf,2562744,0.67295486,1.2741091,-0.002418727
+all,config4_embed,2562744,0.6720978,1.2753947,-0.010932615
+all,config5_embed_reddit,2562744,0.6732018,1.2755834,0.0016832559
+event windows,config1_baseline,12506,2.0396395,3.27957,-0.25560486
+event windows,config2_events,12506,1.9763184,3.0418973,0.009574423
+event windows,config3_tfidf,12506,1.9563384,3.0184867,-0.03655383
+event windows,config4_embed,12506,1.9681284,3.0409193,-0.044060897
+event windows,config5_embed_reddit,12506,1.9676965,3.0398426,-0.02311918
+sports windows,config1_baseline,5894,2.4558864,3.9658604,-0.6429137
+sports windows,config2_events,5894,2.3582249,3.6227012,-0.13981262
+sports windows,config3_tfidf,5894,2.3400424,3.6040037,-0.16573559
+sports windows,config4_embed,5894,2.3510642,3.623817,-0.19896102
+sports windows,config5_embed_reddit,5894,2.354231,3.622022,-0.17027108
+concert/show windows,config1_baseline,7050,1.799115,2.8436465,-0.0099789165
+concert/show windows,config2_events,7050,1.7502103,2.6593347,0.13423094
+concert/show windows,config3_tfidf,7050,1.7328724,2.64737,0.06926391
+concert/show windows,config4_embed,7050,1.744705,2.6620438,0.07916486
+concert/show windows,config5_embed_reddit,7050,1.7393055,2.6542554,0.09142799
+real-text concert/show windows,config1_baseline,3865,1.7149438,2.6856196,-0.05305862
+real-text concert/show windows,config2_events,3865,1.731439,2.5994089,0.18805681
+real-text concert/show windows,config3_tfidf,3865,1.6996872,2.552739,0.10698861
+real-text concert/show windows,config4_embed,3865,1.7206713,2.5981107,0.13913384
+real-text concert/show windows,config5_embed_reddit,3865,1.7226673,2.6056948,0.15166427
+spikes,config1_baseline,24394,4.9169545,5.8471313,-4.86129
+spikes,config2_events,24394,4.950136,5.865589,-4.900649
+spikes,config3_tfidf,24394,4.976523,5.8808455,-4.929953
+spikes,config4_embed,24394,5.037635,5.949153,-4.9976435
+spikes,config5_embed_reddit,24394,4.93681,5.8589745,-4.8841333

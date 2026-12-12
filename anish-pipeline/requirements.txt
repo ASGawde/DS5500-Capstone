@@ -1,0 +1,10 @@
+pandas>=2.0
+numpy
+matplotlib
+requests
+pyarrow
+scikit-learn
+lightgbm
+sentence-transformers
+python-dotenv
+jupyter
